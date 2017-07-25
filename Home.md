@@ -48,7 +48,7 @@ Then we will get a `terminator` window from the docker container named `ros_kine
 Run the following command within the terminator window from container.
 ```
 $ sudo aptitude update -y
-$ sudo aptitude install -y nvidia-375
+$ sudo aptitude install -y -R nvidia-375
 ```
 **NOTE:** `nvidia-375` should be replaced by your version from the above steps.
 
