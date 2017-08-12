@@ -1,6 +1,6 @@
 Welcome to the ros-docker-images wiki!
 # NVIDIA video card installation inside docker container
-For NVIDIA video card users, you must install the NVIDIA video driver in container, and the driver version should be same with your host. 
+For NVIDIA video card users, you must install the NVIDIA video driver in container, and the driver version should be same with your host.
 
 The following instructions will help you.
 
@@ -28,6 +28,18 @@ ii  nvidia-settings                                             361.42-0ubuntu1
 ```
 Here we need `nvidia-375` as the video card driver, then you may get `nvidia-xxx`.
 
+If you want offline install NVIDIA driver, you should get more exact version of the driver package.
+For more exact version of your nvidia driver, you can get from details of above package, like
+```
+$ apt-cache show nvidia-375 | grep Version
+
+Version: 375.66-0ubuntu0.16.04.1
+```
+Please replace `nvidia-375` with your own `nvidia-xxx`.
+
+For offline install NVIDIA driver, you can get the driver package from [NVIDIA official website](http://www.geforce.cn/drivers) with this version.
+
+
 ## Run ros docker image with `--privileged` option
 ```
 $ docker run --privileged  \
@@ -44,6 +56,7 @@ $ docker run --privileged  \
 
 Then we will get a `terminator` window from the docker container named `ros_kinetic`.
 
+
 ## Install nvidia video driver inside container
 Run the following command within the terminator window from container.
 ```
@@ -52,12 +65,25 @@ $ sudo aptitude install -y -R nvidia-375
 ```
 **NOTE:** `nvidia-375` should be replaced by your version from the above steps.
 
+If you want **offline install the driver**, you should download the driver package with exact version from [NVIDIA official website](http://www.geforce.cn/drivers). And put your driver package in your shared directory with docker container, here we use `/path/to/your_workspace` on host. And then execute the following command in your container,
+
+```sh
+# cd to your shared directory with host
+cd /data
+
+# run driver installation program
+./NVIDIA-Linux-x86_64-375.66.run -a -N --ui=none --no-kernel-module
+```
+
+
 ## Exit docker container and restart
 After these steps, you can exit the container just with `Ctrl-D` or `exit` in the `terminator` window.
 And then restart the docker container with the following command
 ```
 $ docker start ros_kinetic
 ```
+
+
 ## Test
 After enter the container, run the following command within the `terminator` window,
 ```
@@ -71,4 +97,3 @@ approximately the same as the monitor refresh rate.
 373 frames in 5.0 seconds = 74.462 FPS
 300 frames in 5.0 seconds = 59.998 FPS
 ```
-
