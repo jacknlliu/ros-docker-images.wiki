@@ -37,7 +37,7 @@ Version: 375.66-0ubuntu0.16.04.1
 ```
 Please replace `nvidia-375` with your own `nvidia-xxx`.
 
-For offline install NVIDIA driver, you can get the driver package from [NVIDIA official website](http://www.geforce.cn/drivers) with this version.
+For offline install NVIDIA driver, you can get the driver package from [NVIDIA official website](http://www.geforce.cn/drivers) or [NVIDIA X86_64 DISPLAY ARCHIVE](http://www.nvidia.com/object/linux-amd64-display-archive.html) with this version.
 
 
 ## Run ros docker image with `--privileged` option
