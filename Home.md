@@ -37,7 +37,7 @@ Version: 375.66-0ubuntu0.16.04.1
 ```
 Please replace `nvidia-375` with your own `nvidia-xxx`.
 
-For offline install NVIDIA driver, you can get the driver package from [NVIDIA official website](http://www.geforce.cn/drivers) or [NVIDIA X86_64 DISPLAY ARCHIVE](http://www.nvidia.com/object/linux-amd64-display-archive.html) with this version.
+For offline install NVIDIA driver, you can get the driver package from [NVIDIA official website](http://www.geforce.com/drivers) or [NVIDIA X86_64 Display Archive](http://www.nvidia.com/object/linux-amd64-display-archive.html) with this version.
 
 
 ## Run ros docker image with `--privileged` option
@@ -65,7 +65,7 @@ $ sudo aptitude install -y -R nvidia-375
 ```
 **NOTE:** `nvidia-375` should be replaced by your version from the above steps.
 
-If you want **offline install the driver**, you should download the driver package with exact version from [NVIDIA official website](http://www.geforce.cn/drivers). And put your driver package in your shared directory with docker container, here we use `/path/to/your_workspace` on host. And then execute the following command in your container,
+If you want **offline install the driver**, you should download the driver package with exact version from  [NVIDIA official website](http://www.geforce.com/drivers) or [NVIDIA X86_64 Display Archive](http://www.nvidia.com/object/linux-amd64-display-archive.html). And put your driver package in your shared directory with docker container, here we use `/path/to/your_workspace` on host. And then execute the following command in your container,
 
 ```sh
 # cd to your shared directory with host
