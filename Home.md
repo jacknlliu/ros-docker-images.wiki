@@ -71,8 +71,8 @@ If you want **offline install the driver**, you should download the driver packa
 # cd to your shared directory with host
 cd /data
 
-# run driver installation program
-./NVIDIA-Linux-x86_64-375.66.run -a -N --ui=none --no-kernel-module
+# run driver installation program with root priviledge
+sudo ./NVIDIA-Linux-x86_64-375.66.run -a -N --ui=none --no-kernel-module
 ```
 
 
